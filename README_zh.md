@@ -8,6 +8,8 @@
 <a><img alt="Static Badge" src="https://img.shields.io/badge/made_with-Python-blue"></a>
 </div>
 
+本分支新增可选的跨文档实体检索，能沿产品型号等共享实体补回原文，并记录证据路径。[项目介绍、改动说明与离线实验](ENTITY_EVIDENCE_zh.md)
+
 <h4 align="center">
 <p>
 <a href="#wrench-安装">安装</a> |

@@ -9,6 +9,8 @@
 <a><img alt="Static Badge" src="https://img.shields.io/badge/made_with-Python-blue"></a>
 </div>
 
+This fork adds optional entity-linked passage retrieval with query-level evidence traces. [Implementation, offline demo and results (中文)](ENTITY_EVIDENCE_zh.md)
+
 <h4 align="center">
 
 <p>

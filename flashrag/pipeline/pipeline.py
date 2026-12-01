@@ -42,6 +42,8 @@ class BasicPipeline:
 
 
 class SequentialPipeline(BasicPipeline):
+    evidence_graph = None
+
     def __init__(self, config, prompt_template=None, retriever=None, generator=None):
         """
         inference stage:
@@ -59,7 +61,10 @@ class SequentialPipeline(BasicPipeline):
         else:
             self.retriever = retriever
 
-        # TODO: add rewriter module
+        if "entity_evidence" in config and config["entity_evidence"] is not None:
+            from flashrag.entity_evidence import EntityEvidenceGraph
+
+            self.evidence_graph = EntityEvidenceGraph(config["corpus_path"], **config["entity_evidence"])
 
         self.use_fid = config["use_fid"]
 
@@ -82,6 +87,19 @@ class SequentialPipeline(BasicPipeline):
     def run(self, dataset, do_eval=True, pred_process_fun=None):
         input_query = dataset.question
         retrieval_results, doc_scores = self.retriever.batch_search(input_query, return_score=True)
+        if self.evidence_graph is not None:
+            if len(retrieval_results) != len(input_query) or len(doc_scores) != len(input_query):
+                raise ValueError("retriever must return documents and scores for every query")
+            direct_ranking = []
+            mixed_results = []
+            mixed_scores = []
+            for docs, scores in zip(retrieval_results, doc_scores):
+                mixed_docs, fused_scores = self.evidence_graph.fuse(docs, scores, self.config["retrieval_topk"])
+                direct_ranking.append([{"id": doc["id"], "score": float(s)} for doc, s in zip(docs, scores)])
+                mixed_results.append(mixed_docs)
+                mixed_scores.append(fused_scores)
+            dataset.update_output("direct_ranking", direct_ranking)
+            retrieval_results, doc_scores = mixed_results, mixed_scores
         dataset.update_output("retrieval_result", retrieval_results)
         dataset.update_output("doc_scores", doc_scores)
 
