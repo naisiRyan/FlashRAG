@@ -70,6 +70,6 @@ entity_evidence:
 
 ## 项目归属
 
-开发基线为上游提交 [c6d3081](https://github.com/RUC-NLPIR/FlashRAG/commit/c6d308133ac9391c39223c6669fa91c107ab29aa)。英文和中文 README 均提供本说明的入口。
+开发基线为上游提交 [c6d3081](https://github.com/RUC-NLPIR/FlashRAG/commit/c6d308133ac9391c39223c6669fa91c107ab29aa)。项目首页和中文使用指南均提供本说明的入口。
 
 本分支基于 [RUC-NLPIR/FlashRAG](https://github.com/RUC-NLPIR/FlashRAG)，保留上游的 [MIT 许可证](LICENSE) 和原作者信息。实体证据模块是本分支新增的实现，设计参考 [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG)。
